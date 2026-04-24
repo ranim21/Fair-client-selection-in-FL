@@ -1,0 +1,568 @@
+/Users/ranim/Desktop/flower_MultiStates_distribution/IncomeACS.py:32: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  clients_data['SEX'] = clients_data['SEX'].replace({'Male':1, 'Female':2})
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/keras/src/layers/core/dense.py:87: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(activity_regularizer=activity_regularizer, **kwargs)
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: evaluate message fcec66ee-eb0f-47df-ab8c-0d1f73b3c228
+Initial client data:    AGEP  COW  SCHL  MAR    OCCP  POBP  RELP  WKHP  SEX  RAC1P  PINCP  client
+0  18.0  1.0  18.0  5.0  4720.0  13.0  17.0  21.0    2    2.0  False       1
+1  53.0  5.0  17.0  5.0  3605.0  18.0  16.0  40.0    1    1.0  False       1
+2  41.0  1.0  16.0  5.0  7330.0   1.0  17.0  40.0    1    1.0  False       1
+3  18.0  6.0  18.0  5.0  2722.0   1.0  17.0   2.0    2    1.0  False       1
+4  21.0  5.0  19.0  5.0  3870.0  12.0  17.0  50.0    1    1.0  False       1
+Starting processing for client 42
+client: 42
+Filtered client data:         AGEP  COW  SCHL  MAR    OCCP  ...  WKHP  SEX  RAC1P  PINCP  client
+682445  52.0  1.0  20.0  3.0  5810.0  ...  18.0    2    6.0  False      42
+682446  55.0  7.0  16.0  1.0  6260.0  ...  40.0    1    1.0   True      42
+682447  54.0  1.0  16.0  1.0  5740.0  ...  30.0    2    1.0  False      42
+682448  21.0  1.0  16.0  5.0  9130.0  ...  45.0    2    2.0  False      42
+682449  47.0  4.0  16.0  5.0  3500.0  ...  40.0    2    2.0  False      42
+...      ...  ...   ...  ...     ...  ...   ...  ...    ...    ...     ...
+699085  58.0  1.0  16.0  1.0  7420.0  ...  40.0    1    2.0   True      42
+699086  57.0  1.0  17.0  1.0  9610.0  ...  40.0    1    2.0  False      42
+699087  61.0  1.0  16.0  1.0  9600.0  ...  40.0    2    2.0  False      42
+699088  28.0  1.0  22.0  5.0   735.0  ...  40.0    2    2.0  False      42
+699089  59.0  1.0  23.0  1.0  2100.0  ...  55.0    1    1.0   True      42
+
+[16645 rows x 12 columns]
+Unique client numbers: [  1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18
+  19  20  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36
+  37  38  39  40  41  42  43  44  45  46  47  48  49  50  51  52  53  54
+  55  56  57  58  59  60  61  62  63  64  65  66  67  68  69  70  71  72
+  73  74  75  76  77  78  79  80  81  82  83  84  85  86  87  88  89  90
+  91  92  93  94  95  96  97  98  99 100]
+        AGEP  COW  SCHL  MAR    OCCP   POBP  RELP  WKHP  SEX  RAC1P  client
+682445  52.0  1.0  20.0  3.0  5810.0   24.0   0.0  18.0    2    6.0      42
+682446  55.0  7.0  16.0  1.0  6260.0   47.0   0.0  40.0    1    1.0      42
+682447  54.0  1.0  16.0  1.0  5740.0   24.0   1.0  30.0    2    1.0      42
+682448  21.0  1.0  16.0  5.0  9130.0   24.0   0.0  45.0    2    2.0      42
+682449  47.0  4.0  16.0  5.0  3500.0   24.0   6.0  40.0    2    2.0      42
+...      ...  ...   ...  ...     ...    ...   ...   ...  ...    ...     ...
+699085  58.0  1.0  16.0  1.0  7420.0   24.0   1.0  40.0    1    2.0      42
+699086  57.0  1.0  17.0  1.0  9610.0  429.0   0.0  40.0    1    2.0      42
+699087  61.0  1.0  16.0  1.0  9600.0   45.0   1.0  40.0    2    2.0      42
+699088  28.0  1.0  22.0  5.0   735.0   24.0   2.0  40.0    2    2.0      42
+699089  59.0  1.0  23.0  1.0  2100.0   53.0   0.0  55.0    1    1.0      42
+
+[16645 rows x 11 columns]
+682445    0
+682446    1
+682447    0
+682448    0
+682449    0
+         ..
+699085    1
+699086    0
+699087    0
+699088    0
+699089    1
+Name: PINCP, Length: 16645, dtype: int8
+Filtered client data:         AGEP  COW  SCHL  MAR    OCCP  ...  WKHP  SEX  RAC1P  PINCP  client
+682445  52.0  1.0  20.0  3.0  5810.0  ...  18.0    2    6.0  False      42
+682446  55.0  7.0  16.0  1.0  6260.0  ...  40.0    1    1.0   True      42
+682447  54.0  1.0  16.0  1.0  5740.0  ...  30.0    2    1.0  False      42
+682448  21.0  1.0  16.0  5.0  9130.0  ...  45.0    2    2.0  False      42
+682449  47.0  4.0  16.0  5.0  3500.0  ...  40.0    2    2.0  False      42
+...      ...  ...   ...  ...     ...  ...   ...  ...    ...    ...     ...
+699085  58.0  1.0  16.0  1.0  7420.0  ...  40.0    1    2.0   True      42
+699086  57.0  1.0  17.0  1.0  9610.0  ...  40.0    1    2.0  False      42
+699087  61.0  1.0  16.0  1.0  9600.0  ...  40.0    2    2.0  False      42
+699088  28.0  1.0  22.0  5.0   735.0  ...  40.0    2    2.0  False      42
+699089  59.0  1.0  23.0  1.0  2100.0  ...  55.0    1    1.0   True      42
+
+[16645 rows x 12 columns]
+Unique client numbers: [  1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18
+  19  20  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36
+  37  38  39  40  41  42  43  44  45  46  47  48  49  50  51  52  53  54
+  55  56  57  58  59  60  61  62  63  64  65  66  67  68  69  70  71  72
+  73  74  75  76  77  78  79  80  81  82  83  84  85  86  87  88  89  90
+  91  92  93  94  95  96  97  98  99 100]
+        AGEP  COW  SCHL  MAR    OCCP   POBP  RELP  WKHP  SEX  RAC1P  client
+682445  52.0  1.0  20.0  3.0  5810.0   24.0   0.0  18.0    2    6.0      42
+682446  55.0  7.0  16.0  1.0  6260.0   47.0   0.0  40.0    1    1.0      42
+682447  54.0  1.0  16.0  1.0  5740.0   24.0   1.0  30.0    2    1.0      42
+682448  21.0  1.0  16.0  5.0  9130.0   24.0   0.0  45.0    2    2.0      42
+682449  47.0  4.0  16.0  5.0  3500.0   24.0   6.0  40.0    2    2.0      42
+...      ...  ...   ...  ...     ...    ...   ...   ...  ...    ...     ...
+699085  58.0  1.0  16.0  1.0  7420.0   24.0   1.0  40.0    1    2.0      42
+699086  57.0  1.0  17.0  1.0  9610.0  429.0   0.0  40.0    1    2.0      42
+699087  61.0  1.0  16.0  1.0  9600.0   45.0   1.0  40.0    2    2.0      42
+699088  28.0  1.0  22.0  5.0   735.0   24.0   2.0  40.0    2    2.0      42
+699089  59.0  1.0  23.0  1.0  2100.0   53.0   0.0  55.0    1    1.0      42
+
+[16645 rows x 11 columns]
+682445    0
+682446    1
+682447    0
+682448    0
+682449    0
+         ..
+699085    1
+699086    0
+699087    0
+699088    0
+699089    1
+Name: PINCP, Length: 16645, dtype: int8
+CONTEXT EVAL {'cid': 'd0a7e706-2984-11ef-b556-967551babf03', 'client': 42} {'cid': 'd0a7e706-2984-11ef-b556-967551babf03', 'client': 42}
+[1m  1/105[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 127ms/step[1m 26/105[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m0s[0m 2ms/step   [1m 71/105[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 2ms/step[1m105/105[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 2ms/step[1m105/105[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 2ms/step
+[1m  1/105[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m23s[0m 226ms/step - accuracy: 0.5000 - loss: 0.7572[1m 23/105[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m0s[0m 3ms/step - accuracy: 0.5549 - loss: 0.6984   [1m 34/105[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 5ms/step - accuracy: 0.5507 - loss: 0.7061[1m 67/105[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 3ms/step - accuracy: 0.5511 - loss: 0.7085[1m 89/105[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 3ms/step - accuracy: 0.5527 - loss: 0.7087[1m105/105[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 3ms/step - accuracy: 0.5531 - loss: 0.7088
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/sklearn/utils/validation.py:605: DeprecationWarning: is_sparse is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.SparseDtype)` instead.
+  if is_sparse(pd_dtype):
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message c3e35c12-2911-4b5d-8882-50967dba950b
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message ad6a14d1-5884-47bf-9c5f-df3324a2aba8
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 84a54ccd-2e8c-4c9c-930d-b09ed7369a48
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message c5d7421c-60b6-4735-aa01-848668545abd
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message a1935d69-c184-4bfa-b12d-da01253de57a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message ab46b813-b203-49fa-83d3-6297e4e170bf
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message db420833-907b-4682-8e4c-ed5100ebd9f5
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 997a0baa-10c6-4c00-853a-7b2cdf527e54
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message ea6edf77-4a71-437f-8046-b4b04b3dd945
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message df4b88c1-f9fa-4170-809a-054838c83d31
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 01858439-f84e-4a91-b570-9d60f8304239
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message ac9d7f2b-9aea-403d-8768-129d8490ed89
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 7662db9a-5aef-4c82-bb4b-1c412b34a52b
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message f4940be1-247e-4db9-b920-4c88a52d68ae
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message a68d50ba-f733-4fd1-b6aa-12c9d003ee6f
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message c4f79e8c-1769-475d-b3e4-af83a8c9facb
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 816882e9-70bc-4bc4-8654-30e1f4a1e429
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message a752a0a8-2145-4d39-941e-87d00a413edc
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 75d5fd67-0f38-4646-b281-72bd45ef673e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 78c80525-1614-4cb9-9c0e-1c164ef23c12
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 8fd1307e-539a-4829-bac0-8cd31691503c
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 83a5e804-1804-4c77-9a30-55f80bd02866
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message ebed6992-f2b8-44d3-82d9-15dc0f23082d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 82dd6073-b0bf-46a3-953f-3929764241a0
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 6a7589eb-6190-4c2e-94ae-3d8f2e66f16f
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 358a0f43-a1f0-478c-872b-947a63174755
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message acecaf84-d668-470f-8097-3530778e55b7
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 9e3c9a90-2238-46a8-a643-f5a5025f022a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 98efe44a-0e60-4a1f-b9a8-d86020c075ee
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 027ead9d-94d9-41ca-914c-9a3e834db9d4
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message a40c3357-2b15-4b2c-b579-3d6d85e69ace
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message c6c30493-c07b-41ab-8f2d-e8b200837caa
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 328adbe5-49a9-4dac-8098-1f373eb7ab8e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 33741ab1-ab58-4ab4-9b32-1bd96bbba2db
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 62c45de4-05b3-4f38-86db-b2e2db340396
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message a0461a82-5805-447b-9c0e-6c175ef456c2
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message e057d261-cf36-46fd-b5ba-19d4851428c5
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message ce553270-5e12-448d-915f-62638016b5d5
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message dbdd448d-9cef-463c-851c-a062434b8c7e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 7c2a115e-0755-4f76-baf7-0fe52d125978
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 07571b1d-e1f0-4499-9208-d77eaf429bcd
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message d4f14cbe-3a14-4717-9e7e-57dd933bfc36
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 65deb243-5073-4161-932d-b8ae98e94c9d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 1101972f-648a-4e57-87d4-076bef882442
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 3ad36473-bec5-497a-b03d-193d9e1e4a00
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message b2d07ab0-f988-460b-b027-c3682815aa3e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 618f0c97-2c06-4722-a0f3-39ee0e33a0c3
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 82b7d072-1cb7-4f2c-897d-f02bb526fd6c
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 255ad51f-af8f-4912-ba54-daeb06cdbbed
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 027a49e1-6067-410d-b8cd-4c6c4b0edf16
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 435c266c-542f-401d-bcf5-907efe3f38a5
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 3454fc65-5823-4211-a22f-a165995228fc
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 79378dc7-0628-464d-9f85-da9524310f14
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 4b2c33dc-9490-495a-9daa-c5397835b932
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 4dad1865-821f-4450-a477-d61c8bb1ccdc
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 4c50fa8b-d785-4ec9-8a3a-390d46017689
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 957a0e67-d91a-40ed-af11-462371a597e9
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message ae30c93c-9cf9-4925-b8e6-22163a982050
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 26e7fd41-d5a5-4ee3-a836-80b823ccbb59
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 7857f750-14fc-42f1-acd6-d96e9ad9f7f4
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 972ede81-3d44-412a-89b0-b17648531e7b
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 2b4f84e3-57a7-4fb5-a5ac-9238f17c2bd9
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 5270d794-ced6-4ff2-87e1-1c2fa64ae728
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 208773f5-bca1-4607-9d60-206e52f7ae03
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message bae032b9-3c36-4d9e-9d72-75fc96ce88f3
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message a72f8c49-2d45-4a33-adbf-e6be897b3f20
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 906fdaf7-9fec-47d0-8be7-52bd751137f2
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 61bcecd6-4fbe-444f-b2ed-bcb82a007472
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 3b087600-49ed-4fe8-8742-ed076e2da79e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 2d3ea2fa-075d-4456-abda-eb5354a4cd92
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 34e0b0c3-f3ef-4fa6-92f8-1e16fb157591
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 7f78aa28-be13-4fff-be9e-7aa7ff063dc8
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message f2ac69b2-26b0-40df-8fe9-ea1a116c9381
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 2bc53d45-a459-4fb1-afab-a410b62f6df6
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 41109360-8407-480e-9308-7e8291cf0441
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message adde82f4-b38e-4d78-a2c3-164231c2f2f0
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 86a3e706-5b3e-4771-9858-a6c8dd57d731
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 87813100-d2e5-45a1-bd6e-e8e8089faf45
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 73255bba-efcf-403f-b68c-bc9743e727dd
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 7dab50fe-eedc-4c73-a4da-a4d73dec5256
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message ea1ce8b6-d151-487b-a9de-5b323baf6aff
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 90a7762e-d21a-4a40-833a-2608225368bf
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message fb067936-bd79-483f-a77b-a9819e1065ff
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message f955b08d-bcac-422d-8589-09248d2be6c8
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 38ad652f-6be4-4a1b-a4fa-57d96543fa91
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 82d9a351-a98f-4a26-aeaf-09f4a05e4a88
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 61d8458c-16fc-45d7-b6ef-3a1e0024eb02
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 867f99b8-cb93-4fa9-81fe-bee847116d8e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 6806ae56-49cc-47ad-b4a7-8a54ed6ebe9f
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 400c642d-7d42-4836-be71-284ef25bddb3
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 1c7ecf14-aeb3-4175-8f57-bd6aa26105f7
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message b86d168e-8ca4-405f-81f0-08ab34558e8e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 8bd2734f-a13e-43dc-b83b-746633f77061
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 7f61f841-d915-4415-ae56-7634b5488bdf
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message b25b3882-b499-439e-bb9d-b602bd106d2b
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message e9c5728c-a5f2-4815-a744-d93a43d4565c
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message 531a478e-affd-4c29-a21d-9371c6fc01ea
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: get_properties message f9b6937a-4d72-433a-8f3f-e087b12dfb49
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      [RUN 0, ROUND ]
+[92mINFO [0m:      Received: reconnect message 5fbb0aa2-c299-4f29-b86a-52ac682b2655
+[92mINFO [0m:      Disconnect and shut down
+
+Results:
+
+Base Metrics:
+Accuracy: 0.5548212676479424
+Recall: 0.5548212676479424
+Precision: 0.5548212676479424
+F1 Score: 0.5548212676479424
+
+Fairness Metrics:
+statistical_parity_difference: 0.14652520093087806
+equal_opportunity_difference: 0.02096208542098548
+predictive_parity: -0.42137822599447067
