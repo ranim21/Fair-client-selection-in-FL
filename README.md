@@ -1,106 +1,151 @@
-# Flower Example using Custom Metrics
+# 🤝 Fair Client Selection in Federated Learning
 
-This simple example demonstrates how to calculate custom metrics over multiple clients beyond the traditional ones available in the ML frameworks. In this case, it demonstrates the use of ready-available `scikit-learn` metrics: accuracy, recall, precision, and f1-score.
+### Enhancing Fairness in Collaborative AI Systems
 
-Once both the test values (`y_test`) and the predictions (`y_pred`) are available on the client side (`client.py`), other metrics or custom ones are possible to be calculated.
+> Research conducted at **Inria Saclay · Comète team · École Polytechnique (X)**  
+> Published at **DATA 2025 — International Conference on Data Science, Technology & Applications · Bilbao, Spain 🇪🇸**  
+> Supervised by **Dr. Sami Zhioua** (École Polytechnique) & **Prof. Farah Barika Ktata** (ISSAT Sousse)
 
-The main takeaways of this implementation are:
+---
 
-- the use of the `output_dict` on the client side - inside `evaluate` method on `client.py`
-- the use of the `evaluate_metrics_aggregation_fn` - to aggregate the metrics on the server side, part of the `strategy` on `server.py`
+## 🔍 Problem
 
-This example is based on the `quickstart-tensorflow` with CIFAR-10, source [here](https://flower.dev/docs/quickstart-tensorflow.html), with the addition of [Flower Datasets](https://flower.dev/docs/datasets/index.html) to retrieve the CIFAR-10.
+Traditional federated learning algorithms optimize for global model accuracy — but systematically disadvantage underrepresented demographic groups. Clients from minority groups (by education, income level, or demographics) contribute less to the global model, amplifying bias at scale.
 
-Using the CIFAR-10 dataset for classification, this is a multi-class classification problem, thus some changes on how to calculate the metrics using `average='micro'` and `np.argmax` is required. For binary classification, this is not required. Also, for unsupervised learning tasks, such as using a deep autoencoder, a custom metric based on reconstruction error could be implemented on client side.
+In sensitive domains like **healthcare diagnostics**, this can directly harm the people who need accurate predictions the most.
 
-## Project Setup
+---
 
-Start by cloning the example project. We prepared a single-line command that you can copy into your shell which will checkout the example for you:
+## 💡 Solution
 
-```shell
-git clone --depth=1 https://github.com/adap/flower.git && mv flower/examples/custom-metrics . && rm -rf flower && cd custom-metrics
+An **epsilon-greedy client selection algorithm** that balances:
+- **Exploration** → actively includes underrepresented clients to promote fairness
+- **Exploitation** → maintains high global model performance
+
+This ensures equitable participation across demographic groups **without sacrificing accuracy**.
+
+---
+
+## 📊 Results
+
+| Metric | Value |
+|--------|-------|
+| **Accuracy** | 81.8% (CI: 0.814 – 0.822) |
+| **Statistical Parity Difference (SPD)** | 0.149 (CI: 0.105 – 0.193) |
+| **Validation scenarios** | 10+ case studies |
+| **Key finding** | Fairness and performance are **not** in conflict |
+
+> The fairness-driven selection process successfully **reduced bias while improving accuracy** — demonstrating that prioritizing fairness can complement, rather than hinder, overall model performance.
+
+---
+
+## 🏗️ Architecture
+
+```
+fair-client-selection-federated-learning/
+├── server.py                      # Federated learning server (base)
+├── server_ABSspd.py               # Server with ABS fairness strategy & SPD tracking
+├── clientACS.py                   # Client — ACS dataset
+├── incomeACS.py                   # Client — Income ACS dataset
+├── Adult_ClientByEducation.py     # Client — Adult dataset by education group
+├── run_all_clients.py             # Orchestration — launch all clients
+├── run_all_clients_income.py      # Orchestration — income-based clients
+├── test_client.py                 # Client testing utilities
+├── run.sh                         # Shell script to run full simulation
+├── fl/                            # Core federated learning logic
+├── datasets/                      # Training & evaluation datasets
+├── logs/                          # Simulation results & metrics
+└── requirements.txt
 ```
 
-This will create a new directory called `custom-metrics` containing the following files:
+---
 
-```shell
--- pyproject.toml
--- requirements.txt
--- client.py
--- server.py
--- run.sh
--- README.md
+## 🔬 Methodology
+
+### Client Selection Strategy
+The epsilon-greedy algorithm operates in two modes per round:
+
+```
+With probability ε  → EXPLORE : select underrepresented clients (fairness)
+With probability 1-ε → EXPLOIT : select best-performing clients (accuracy)
 ```
 
-### Installing Dependencies
-
-Project dependencies (such as `scikit-learn`, `tensorflow` and `flwr`) are defined in `pyproject.toml` and `requirements.txt`. We recommend [Poetry](https://python-poetry.org/docs/) to install those dependencies and manage your virtual environment ([Poetry installation](https://python-poetry.org/docs/#installation)) or [pip](https://pip.pypa.io/en/latest/development/), but feel free to use a different way of installing dependencies and managing virtual environments if you have other preferences.
-
-#### Poetry
-
-```shell
-poetry install
-poetry shell
+### Fairness Metric — Statistical Parity Difference (SPD)
+```
+SPD = P(ŷ=1 | group=privileged) - P(ŷ=1 | group=unprivileged)
+SPD = 0  →  perfect fairness
+SPD > 0  →  privileged group benefits more from the model
 ```
 
-Poetry will install all your dependencies in a newly created virtual environment. To verify that everything works correctly you can run the following command:
+### Datasets Used
+- **Adult Census Income** — demographic & income data
+- **ACS (American Community Survey)** — education-stratified demographic groups
 
-```shell
-poetry run python3 -c "import flwr"
+---
+
+## 🛠️ Stack
+
+```
+Python · Flower (flwr) · PyTorch · Scikit-learn
+NumPy · Pandas · Matplotlib · Federated Learning
 ```
 
-If you don't see any errors you're good to go!
+---
 
-#### pip
+## 🚀 How to Run
 
-Write the command below in your terminal to install the dependencies according to the configuration file requirements.txt.
-
-```shell
-python -m venv venv
-source venv/bin/activate
+### Prerequisites
+```bash
+Python 3.9+
 pip install -r requirements.txt
 ```
 
-## Run Federated Learning with Custom Metrics
+### Run the federated simulation
+```bash
+# Option 1 — Shell script (recommended)
+bash run.sh
 
-Afterwards you are ready to start the Flower server as well as the clients. You can simply start the server in a terminal as follows:
+# Option 2 — Manual
+# Terminal 1 : start server
+python server_ABSspd.py
 
-```shell
-python server.py
+# Terminal 2 : launch all clients
+python run_all_clients.py
 ```
 
-Now you are ready to start the Flower clients which will participate in the learning. To do so simply open two more terminals and run the following command in each:
-
-```shell
-python client.py
+### Run tests
+```bash
+python test_client.py
 ```
 
-Alternatively you can run all of it in one shell as follows:
+---
 
-```shell
-python server.py &
-# Wait for a few seconds to give the server enough time to start, then:
-python client.py &
-python client.py
-```
+## 📄 Publication
 
-or
+**"Fair Client Selection in Federated Learning: Enhancing Fairness in Collaborative AI Systems"**  
+Ranim Bouzamoucha, Sami Zhioua, Farah Barika Ktata  
+*DATA 2025 — International Conference on Data Science, Technology and Applications*  
+Bilbao, Spain · 11 pages · Peer-reviewed
 
-```shell
-chmod +x run.sh
-./run.sh
-```
+🔗 [Read the full paper →]([https://your-researchgate-link-here](https://www.scitepress.org/publishedPapers/2025/133979/pdf/index.html))
 
-You will see that Keras is starting a federated training. Have a look to the [Flower Quickstarter documentation](https://flower.dev/docs/quickstart-tensorflow.html) for a detailed explanation. You can add `steps_per_epoch=3` to `model.fit()` if you just want to evaluate that everything works without having to wait for the client-side training to finish (this will save you a lot of time during development).
+---
 
-Running `run.sh` will result in the following output (after 3 rounds):
+## 🌍 Real-World Impact
 
-```shell
-INFO flwr 2024-01-17 17:45:23,794 | app.py:228 | app_fit: metrics_distributed {
-    'accuracy': [(1, 0.10000000149011612), (2, 0.10000000149011612), (3, 0.3393000066280365)], 
-    'acc': [(1, 0.1), (2, 0.1), (3, 0.3393)], 
-    'rec': [(1, 0.1), (2, 0.1), (3, 0.3393)], 
-    'prec': [(1, 0.1), (2, 0.1), (3, 0.3393)], 
-    'f1': [(1, 0.10000000000000002), (2, 0.10000000000000002), (3, 0.3393)]
-}
-```
+This approach is particularly relevant in **healthcare**, where federated learning models trained on non-representative client populations can produce biased diagnostic predictions — disproportionately affecting minority groups. By enforcing fair client selection, the global model learns from a broader, more representative distribution of patients.
+
+---
+
+## 👩‍💻 Author
+
+**Ranim Bouzamoucha** — AI Engineer & Researcher  
+📍 Paris, France  
+🔗 [LinkedIn](https://linkedin.com/in/ranim-bouzamoucha)  
+📄 [ResearchGate]((https://www.scitepress.org/publishedPapers/2025/133979/pdf/index.html))
+
+---
+
+## 📄 License
+
+MIT License — feel free to use and adapt with attribution.
