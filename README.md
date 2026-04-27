@@ -127,7 +127,7 @@ Ranim Bouzamoucha, Sami Zhioua, Farah Barika Ktata
 *DATA 2025 — International Conference on Data Science, Technology and Applications*  
 Bilbao, Spain · 11 pages · Peer-reviewed
 
-🔗 [Read the full paper →]([https://your-researchgate-link-here](https://www.scitepress.org/publishedPapers/2025/133979/pdf/index.html))
+🔗 [Read the full paper →](https://www.scitepress.org/publishedPapers/2025/133979/pdf/index.html)
 
 ---
 
